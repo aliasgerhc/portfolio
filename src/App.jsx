@@ -295,11 +295,14 @@ function App() {
     window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark",
   );
   const cursorRef = useRef(null);
+  const cursorDotRef = useRef(null);
 
   useEffect(() => {
     const cursor = cursorRef.current;
+    const cursorDot = cursorDotRef.current;
     if (
       !cursor ||
+      !cursorDot ||
       !window.matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)").matches
     ) {
       return undefined;
@@ -309,26 +312,37 @@ function App() {
     appShell.classList.add("custom-cursor-enabled");
 
     function updateCursor(event) {
-      cursor.style.setProperty("--cursor-x", `${event.clientX}px`);
-      cursor.style.setProperty("--cursor-y", `${event.clientY}px`);
+      [cursor, cursorDot].forEach((element) => {
+        element.style.setProperty("--cursor-x", `${event.clientX}px`);
+        element.style.setProperty("--cursor-y", `${event.clientY}px`);
+      });
       const isInteractive =
         event.target instanceof Element && Boolean(event.target.closest("a, button, [role='button']"));
+      const isText = !isInteractive &&
+        event.target instanceof Element &&
+        Boolean(event.target.closest("p, h1, h2, h3, h4, li, blockquote, code, pre"));
+      cursor.classList.toggle("is-visible", !isText);
       cursor.classList.toggle("is-active", isInteractive);
+      cursorDot.classList.toggle("is-visible", !isText);
+      cursorDot.classList.toggle("is-active", isInteractive);
+      appShell.classList.toggle("is-text-cursor", isText);
     }
 
     function hideCursor() {
-      cursor.classList.remove("is-active");
+      cursor.classList.remove("is-visible", "is-active");
+      cursorDot.classList.remove("is-visible", "is-active");
+      appShell.classList.remove("is-text-cursor");
     }
 
     window.addEventListener("pointermove", updateCursor, { passive: true });
     window.addEventListener("blur", hideCursor);
-    window.addEventListener("pointerleave", hideCursor);
+    appShell.addEventListener("pointerleave", hideCursor);
 
     return () => {
       appShell.classList.remove("custom-cursor-enabled");
       window.removeEventListener("pointermove", updateCursor);
       window.removeEventListener("blur", hideCursor);
-      window.removeEventListener("pointerleave", hideCursor);
+      appShell.removeEventListener("pointerleave", hideCursor);
     };
   }, []);
 
@@ -438,7 +452,8 @@ function App() {
 
   return (
     <div className="app-shell" data-theme={theme}>
-      <span ref={cursorRef} className="theme-cursor" aria-hidden="true" />
+      <span ref={cursorRef} className="theme-cursor-ring" aria-hidden="true" />
+      <span ref={cursorDotRef} className="theme-cursor-dot" aria-hidden="true" />
       <header className="site-header">
         <a className="wordmark" href="#home" onClick={closeMenu} aria-label="Aliasger, home">
           <span className="wordmark-bracket">&lt;</span>ac<span className="wordmark-bracket"> /&gt;</span>
