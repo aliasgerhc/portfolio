@@ -31,6 +31,15 @@ const profile = {
   linkedinCompany: "https://www.linkedin.com/company/635531/",
 };
 
+const navigation = [
+  { id: "about", label: "About" },
+  { id: "work", label: "Experience" },
+  { id: "projects", label: "Projects" },
+  { id: "education", label: "Education" },
+  { id: "publication", label: "Publication" },
+  { id: "contact", label: "Contact" },
+];
+
 const skills = [
   { title: "Languages", items: ["Python", "JavaScript", "C#", "C++", "PHP", "Java", "SQL"] },
   { title: "Frameworks & web", items: ["React.js", "Node.js", "Express.js", "AngularJS", ".NET", "ASP.NET", "Django", "Flask", "REST APIs"] },
@@ -280,6 +289,7 @@ function SectionHeading({ eyebrow, title, note }) {
 function App() {
   const [filter, setFilter] = useState("All");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("");
   const [theme, setTheme] = useState(() =>
     window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark",
   );
@@ -319,6 +329,26 @@ function App() {
       window.removeEventListener("blur", hideCursor);
       window.removeEventListener("pointerleave", hideCursor);
     };
+  }, []);
+
+  useEffect(() => {
+    if (!("IntersectionObserver" in window)) return undefined;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveSection(entry.target.id);
+        });
+      },
+      { rootMargin: "-25% 0px -65% 0px", threshold: 0 },
+    );
+
+    navigation.forEach(({ id }) => {
+      const section = document.getElementById(id);
+      if (section) observer.observe(section);
+    });
+
+    return () => observer.disconnect();
   }, []);
 
   useLayoutEffect(() => {
@@ -422,12 +452,16 @@ function App() {
           {menuOpen ? <X size={21} /> : <Menu size={21} />}
         </button>
         <nav className={menuOpen ? "nav-links nav-open" : "nav-links"} aria-label="Main navigation">
-          <a href="#about" onClick={closeMenu}>About</a>
-          <a href="#work" onClick={closeMenu}>Experience</a>
-          <a href="#projects" onClick={closeMenu}>Projects</a>
-          <a href="#education" onClick={closeMenu}>Education</a>
-          <a href="#publication" onClick={closeMenu}>Publication</a>
-          <a href="#contact" onClick={closeMenu}>Contact</a>
+          {navigation.map((item) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              onClick={closeMenu}
+              aria-current={activeSection === item.id ? "location" : undefined}
+            >
+              {item.label}
+            </a>
+          ))}
           <button
             className="theme-toggle"
             type="button"
