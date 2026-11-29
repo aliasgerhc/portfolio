@@ -312,6 +312,53 @@ function App() {
     return () => observer.disconnect();
   }, []);
 
+  useLayoutEffect(() => {
+    const timeline = document.querySelector(".timeline");
+    if (!timeline) return undefined;
+
+    const items = Array.from(timeline.querySelectorAll(".timeline-item"));
+    let frame = 0;
+    const updateProgress = () => {
+      frame = 0;
+      const { top, height } = timeline.getBoundingClientRect();
+      const focus = window.innerHeight * 0.62;
+      const progress = height ? Math.max(0, Math.min(1, (focus - top) / height)) : 0;
+      timeline.style.setProperty("--timeline-progress", String(progress));
+
+      let activeItem = null;
+      let closestDistance = Infinity;
+      if (top < window.innerHeight && top + height > 0) {
+        items.forEach((item) => {
+          const itemBounds = item.getBoundingClientRect();
+          const distance =
+            focus < itemBounds.top
+              ? itemBounds.top - focus
+              : focus > itemBounds.bottom
+                ? focus - itemBounds.bottom
+                : 0;
+          if (distance < closestDistance) {
+            activeItem = item;
+            closestDistance = distance;
+          }
+        });
+      }
+      items.forEach((item) => item.classList.toggle("is-active", item === activeItem));
+    };
+    const scheduleProgressUpdate = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateProgress);
+    };
+
+    scheduleProgressUpdate();
+    window.addEventListener("scroll", scheduleProgressUpdate, { passive: true });
+    window.addEventListener("resize", scheduleProgressUpdate);
+
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", scheduleProgressUpdate);
+      window.removeEventListener("resize", scheduleProgressUpdate);
+    };
+  }, []);
+
   const filters = ["All", "Full-stack", "AI & data"];
   const visibleProjects =
     filter === "All" ? projects : projects.filter((project) => project.category === filter);

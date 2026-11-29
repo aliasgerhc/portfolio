@@ -180,15 +180,21 @@ a { color: inherit; text-decoration: none; }
 .skill-group-languages .skill-tags span { padding-block: 3px; }
 
 .experience { padding-bottom: 5px; }
-.timeline { border-top: 1px solid var(--line); }
+.timeline { position: relative; border-top: 1px solid var(--line); }
+.timeline::before, .timeline::after { position: absolute; top: 17px; bottom: 17px; left: 15px; width: 1px; content: ""; pointer-events: none; }
+.timeline::before { background: var(--line); }
+.timeline::after { background: var(--accent); transform: scaleY(var(--timeline-progress, 0)); transform-origin: top; transition: transform .12s linear; }
 .timeline-item { display: grid; grid-template-columns: 48px 1fr; gap: 14px; padding: 19px 0; border-bottom: 1px solid var(--line); }
-.timeline-marker { display: grid; width: 32px; height: 32px; place-items: center; border: 1px solid var(--line); border-radius: 5px; color: var(--accent); font-size: 9px; }
+.timeline-marker { position: relative; z-index: 1; display: grid; width: 32px; height: 32px; place-items: center; border: 1px solid var(--line); border-radius: 5px; color: var(--accent); background: var(--bg); font-size: 9px; transition: color .25s, border-color .25s, background-color .25s; }
 .timeline-heading { display: flex; justify-content: space-between; gap: 20px; }
-.timeline-heading h3 { margin: 0; font-family: var(--heading); font-size: 16px; font-weight: 650; }
+.timeline-heading h3 { margin: 0; font-family: var(--heading); font-size: 16px; font-weight: 650; transition: color .25s; }
 .company-name { display: inline-flex; align-items: center; gap: 3px; margin-top: 5px; color: var(--accent); font-size: 11px; }
 .timeline-period { padding-top: 3px; color: var(--muted); font-family: var(--mono); font-size: 9px; }
-.timeline-description { margin: 10px 0 7px; color: var(--muted); font-size: 12px; line-height: 1.65; }
-.timeline-main ul { display: grid; gap: 4px; margin: 0; padding-left: 16px; color: var(--muted); font-size: 11px; line-height: 1.55; }
+.timeline-description { margin: 10px 0 7px; color: var(--muted); font-size: 12px; line-height: 1.65; transition: color .25s; }
+.timeline-main ul { display: grid; gap: 4px; margin: 0; padding-left: 16px; color: var(--muted); font-size: 11px; line-height: 1.55; transition: color .25s; }
+.timeline-item.is-active .timeline-marker { border-color: var(--accent); color: var(--bg); background: var(--accent); }
+.timeline-item.is-active .timeline-heading h3 { color: var(--accent); }
+.timeline-item.is-active .timeline-description, .timeline-item.is-active .timeline-main ul { color: var(--text); }
 .timeline-main li::marker { color: var(--accent); }
 
 .projects { padding-bottom: 8px; }
