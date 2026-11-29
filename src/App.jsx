@@ -212,6 +212,7 @@ const education = [
   {
     degree: "Master of Computer Applications (MCA)",
     school: "Savitribai Phule Pune University",
+    schoolUrl: "https://www.linkedin.com/school/15111621/",
     period: "2024 — 2026",
     score: "CGPA 8.43",
     description:
@@ -220,6 +221,7 @@ const education = [
   {
     degree: "Bachelor of Business Administration — Computer Applications (BBA CA)",
     school: "Savitribai Phule Pune University",
+    schoolUrl: "https://www.linkedin.com/school/15111621/",
     period: "2021 — 2024",
     score: "CGPA 9.11",
     description:
@@ -227,11 +229,19 @@ const education = [
   },
   {
     degree: "HSC — 12th Commerce",
+    school: "Sungrace High School and Jr. College",
+    period: "2021",
     score: "90.67%",
+    description:
+      "Completed higher secondary education in the Commerce stream, building a foundation in business-oriented studies.",
   },
   {
     degree: "SSC — 10th",
+    school: "Sungrace High School and Jr. College",
+    period: "March 2019",
     score: "88.40%",
+    description:
+      "Completed secondary education and built a broad academic foundation across core subjects.",
   },
 ];
 
@@ -564,9 +574,13 @@ function App() {
                   <div className="education-info">
                     <h3>{item.degree}</h3>
                     {item.school && (
-                      <a className="education-school" href="https://www.linkedin.com/school/15111621/" target="_blank" rel="noreferrer">
-                        {item.school} <ArrowUpRight size={11} />
-                      </a>
+                      item.schoolUrl ? (
+                        <a className="education-school" href={item.schoolUrl} target="_blank" rel="noreferrer">
+                          {item.school} <ArrowUpRight size={11} />
+                        </a>
+                      ) : (
+                        <span className="education-school">{item.school}</span>
+                      )
                     )}
                     {item.period && <span>{item.period}</span>}
                     {item.description && <p className="education-description">{item.description}</p>}
