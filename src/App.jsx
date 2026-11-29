@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   ArrowDown,
   ArrowDownRight,
@@ -35,8 +35,9 @@ const skills = [
   { title: "Languages", items: ["Python", "JavaScript", "C#", "C++", "PHP", "Java", "SQL"] },
   { title: "Frameworks & web", items: ["React.js", "Node.js", "Express.js", "AngularJS", ".NET", "ASP.NET", "Django", "Flask", "REST APIs"] },
   { title: "Data & tools", items: ["MySQL", "PostgreSQL", "MongoDB", "Git", "Postman", "Data Visualization"] },
-  { title: "AI & analytics", items: ["Machine Learning", "Deep Learning", "NLP", "LLMs", "Google Gemini", "OTT Personalization & QoE", "Business Intelligence"] },
+  { title: "AI & analytics", items: ["Machine Learning", "Deep Learning", "NLP", "LLMs", "Google Gemini", "Claude Code", "Claude Skills", "OTT Personalization & QoE", "Business Intelligence"] },
   { title: "CS fundamentals", items: ["Data Structures & Algorithms", "Object-Oriented Programming", "Debugging", "Software Testing"] },
+  { title: "Soft skills", items: ["Teamwork", "Leadership", "Strong work ethic", "Communication", "Adaptability", "Problem-solving"] },
 ];
 
 const languages = [
@@ -282,6 +283,43 @@ function App() {
   const [theme, setTheme] = useState(() =>
     window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark",
   );
+  const cursorRef = useRef(null);
+
+  useEffect(() => {
+    const cursor = cursorRef.current;
+    if (
+      !cursor ||
+      !window.matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)").matches
+    ) {
+      return undefined;
+    }
+
+    const appShell = cursor.parentElement;
+    appShell.classList.add("custom-cursor-enabled");
+
+    function updateCursor(event) {
+      cursor.style.setProperty("--cursor-x", `${event.clientX}px`);
+      cursor.style.setProperty("--cursor-y", `${event.clientY}px`);
+      const isInteractive =
+        event.target instanceof Element && Boolean(event.target.closest("a, button, [role='button']"));
+      cursor.classList.toggle("is-active", isInteractive);
+    }
+
+    function hideCursor() {
+      cursor.classList.remove("is-active");
+    }
+
+    window.addEventListener("pointermove", updateCursor, { passive: true });
+    window.addEventListener("blur", hideCursor);
+    window.addEventListener("pointerleave", hideCursor);
+
+    return () => {
+      appShell.classList.remove("custom-cursor-enabled");
+      window.removeEventListener("pointermove", updateCursor);
+      window.removeEventListener("blur", hideCursor);
+      window.removeEventListener("pointerleave", hideCursor);
+    };
+  }, []);
 
   useLayoutEffect(() => {
     if (
@@ -369,6 +407,7 @@ function App() {
 
   return (
     <div className="app-shell" data-theme={theme}>
+      <span ref={cursorRef} className="theme-cursor" aria-hidden="true" />
       <header className="site-header">
         <a className="wordmark" href="#home" onClick={closeMenu} aria-label="Aliasger, home">
           <span className="wordmark-bracket">&lt;</span>ac<span className="wordmark-bracket"> /&gt;</span>
@@ -401,6 +440,14 @@ function App() {
           </button>
           <a className="nav-cta" href={profile.github} target="_blank" rel="noreferrer">
             GitHub <ArrowUpRight size={14} />
+          </a>
+          <a
+            className="nav-cta nav-resume"
+            href={`${import.meta.env.BASE_URL}aliasger-chechatwala-resume-2026.pdf`}
+            download="Aliasger-Chechatwala-Resume-2026.pdf"
+            onClick={closeMenu}
+          >
+            <Download size={14} /> Resume
           </a>
         </nav>
       </header>
@@ -471,7 +518,7 @@ function App() {
           <a href="#about" className="scroll-cue">
             <ArrowDown size={15} /> SCROLL TO EXPLORE
           </a>
-          <div className="hero-aside">PYTHON · .NET · WEB · AI/ML</div>
+          <div className="hero-aside">PYTHON · .NET · MERN · PHP · WEB · AI/ML</div>
         </section>
 
         <section className="about section-wrap section-block" id="about">
