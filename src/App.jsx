@@ -97,11 +97,12 @@ const projects = [
     icon: Sparkles,
   },
   {
-    name: "ERP & GST Accounting System",
+    name: "Ledgerly GST Billing Desk",
     category: "Full-stack",
     description:
-      "A business accounting system with sales and purchase invoicing, customer and supplier ledgers, inventory, and GST calculations for CGST, SGST, and IGST.",
-    stack: ["ERP", "GST accounting"],
+      "A React, PHP, and MySQL accounting and billing starter for Indian small businesses, covering customer and product records, GST invoices, expenses, a chart of ledgers, double-entry vouchers, a day book, cash/bank view, trial balance, profit/loss, balance sheet, and stock summary.",
+    stack: ["React", "PHP", "MySQL", "GST"],
+    repo: "HisabPro",
     icon: BriefcaseBusiness,
   },
   {
