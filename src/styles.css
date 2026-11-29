@@ -276,12 +276,15 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 760px) {
   .section-wrap { width: min(100% - 42px, 570px); }
   .site-header { height: 64px; padding-inline: 21px; }
-  .menu-toggle { display: grid; width: 38px; height: 38px; place-items: center; cursor: pointer; }
-  .nav-links { position: absolute; top: 63px; right: 0; left: 0; display: none; align-items: stretch; gap: 0; padding: 10px 21px 17px; border-bottom: 1px solid var(--line); background: var(--bg); }
+  .menu-toggle { display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid var(--line); border-radius: 5px; cursor: pointer; }
+  .menu-toggle:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-wash); }
+  .nav-links { position: absolute; top: calc(100% + 8px); right: 16px; left: auto; display: none; width: min(320px, calc(100vw - 32px)); align-items: stretch; gap: 3px; padding: 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); box-shadow: 0 16px 38px #0003; }
   .nav-links.nav-open { display: flex; flex-direction: column; }
-  .nav-links > a:not(.nav-cta), .theme-toggle { min-height: 42px; padding: 12px 0; border-bottom: 1px solid var(--line); }
-  .theme-toggle { justify-content: flex-start; border-top: 0; border-right: 0; border-left: 0; border-radius: 0; background: transparent; }
-  .nav-cta { justify-content: center; margin-top: 13px; }
+  .nav-links > a:not(.nav-cta) { display: flex; min-height: 44px; align-items: center; padding: 0 12px; border-radius: 5px; font-size: 13px; }
+  .nav-links > a:not(.nav-cta):hover, .theme-toggle:hover { color: var(--accent); background: var(--accent-wash); }
+  .theme-toggle { width: 100%; min-height: 44px; justify-content: flex-start; padding: 0 12px; border: 0; border-radius: 5px; background: transparent; font-size: 12px; }
+  .nav-cta { min-height: 42px; justify-content: center; margin-top: 4px; border-color: var(--line); background: var(--accent-wash); }
+  .menu-toggle:focus-visible, .nav-links a:focus-visible, .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .hero { min-height: unset; grid-template-columns: 1fr; gap: 27px; padding-top: 60px; padding-bottom: 78px; }
   .hero h1 { font-size: clamp(54px, 11vw, 76px); letter-spacing: -4px; }
   .hero-intro { max-width: 520px; font-size: 13px; }
