@@ -225,6 +225,14 @@ const education = [
     description:
       "Computer applications, programming, databases, software development, and business-oriented computing.",
   },
+  {
+    degree: "HSC — 12th Commerce",
+    score: "90.67%",
+  },
+  {
+    degree: "SSC — 10th",
+    score: "88.40%",
+  },
 ];
 
 const certifications = [
@@ -555,11 +563,13 @@ function App() {
                   <div className="education-icon"><GraduationCap size={18} /></div>
                   <div className="education-info">
                     <h3>{item.degree}</h3>
-                    <a className="education-school" href="https://www.linkedin.com/school/15111621/" target="_blank" rel="noreferrer">
-                      {item.school} <ArrowUpRight size={11} />
-                    </a>
-                    <span>{item.period}</span>
-                    <p className="education-description">{item.description}</p>
+                    {item.school && (
+                      <a className="education-school" href="https://www.linkedin.com/school/15111621/" target="_blank" rel="noreferrer">
+                        {item.school} <ArrowUpRight size={11} />
+                      </a>
+                    )}
+                    {item.period && <span>{item.period}</span>}
+                    {item.description && <p className="education-description">{item.description}</p>}
                   </div>
                   <span className="education-score">{item.score}</span>
                 </article>
