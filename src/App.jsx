@@ -6,6 +6,7 @@ import {
   ArrowUpRight,
   BriefcaseBusiness,
   Code2,
+  Download,
   ExternalLink,
   Github,
   GraduationCap,
@@ -358,6 +359,13 @@ function App() {
               </a>
               <a className="button button-quiet" href={`mailto:${profile.email}`}>
                 Get in touch <ArrowUpRight size={16} />
+              </a>
+              <a
+                className="button button-quiet"
+                href={`${import.meta.env.BASE_URL}aliasger-chechatwala-resume-2026.pdf`}
+                download="Aliasger-Chechatwala-Resume-2026.pdf"
+              >
+                Download resume <Download size={15} />
               </a>
             </div>
             <div className="hero-socials">
