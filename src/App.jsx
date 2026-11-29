@@ -4,6 +4,7 @@ import {
   ArrowDownRight,
   ArrowRight,
   ArrowUpRight,
+  BadgeCheck,
   BriefcaseBusiness,
   Code2,
   Download,
@@ -228,12 +229,12 @@ const education = [
       "Computer applications, programming, databases, software development, and business-oriented computing.",
   },
   {
-    degree: "HSC — 12th Commerce",
+    degree: "HSC — 12th",
     school: "Sungrace High School and Jr. College",
     period: "2021",
     score: "90.67%",
     description:
-      "Completed higher secondary education in the Commerce stream, building a foundation in business-oriented studies.",
+      "Completed higher secondary education with a focus on Commerce and business-oriented studies.",
   },
   {
     degree: "SSC — 10th",
@@ -246,12 +247,12 @@ const education = [
 ];
 
 const certifications = [
-  "Business Intelligence & Analytics · IIT Madras",
-  "Python for Data Science · IIT Madras",
-  "Deep Learning · IIT Kharagpur",
-  "Programming in Java · IIT Kharagpur",
-  "Database Management System · IIT Kharagpur",
-  "Gen AI Tools & Gen AI 101 · NASSCOM",
+  { title: "Business Intelligence & Analytics", issuer: "IIT Madras" },
+  { title: "Python for Data Science", issuer: "IIT Madras" },
+  { title: "Deep Learning", issuer: "IIT Kharagpur" },
+  { title: "Programming in Java", issuer: "IIT Kharagpur" },
+  { title: "Database Management System", issuer: "IIT Kharagpur" },
+  { title: "Gen AI Tools & Gen AI 101", issuer: "NASSCOM" },
 ];
 
 const publication = {
@@ -590,12 +591,21 @@ function App() {
               ))}
             </div>
             <div className="certification-panel">
-              <h3>CERTIFICATIONS</h3>
-              {certifications.map((cert) => (
-                <div className="certification-item" key={cert}>
-                  <span />{cert}
-                </div>
-              ))}
+              <div className="certification-heading">
+                <h3>CERTIFICATIONS</h3>
+                <span>{String(certifications.length).padStart(2, "0")} credentials</span>
+              </div>
+              <div className="certification-list">
+                {certifications.map((cert) => (
+                  <article className="certification-item" key={cert.title}>
+                    <BadgeCheck size={16} aria-hidden="true" />
+                    <div>
+                      <h4>{cert.title}</h4>
+                      <span>{cert.issuer}</span>
+                    </div>
+                  </article>
+                ))}
+              </div>
             </div>
           </div>
         </section>
