@@ -303,7 +303,7 @@ function App() {
     if (
       !cursor ||
       !cursorDot ||
-      !window.matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)").matches
+      !window.matchMedia("(any-pointer: fine)").matches
     ) {
       return undefined;
     }

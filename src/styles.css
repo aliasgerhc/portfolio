@@ -80,7 +80,7 @@ a { color: inherit; text-decoration: none; }
 .theme-cursor-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
 .custom-cursor-enabled, .custom-cursor-enabled * { cursor: none; }
 .custom-cursor-enabled.is-text-cursor, .custom-cursor-enabled.is-text-cursor * { cursor: text; }
-@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+@media (any-pointer: fine) {
   .theme-cursor-ring, .theme-cursor-dot { display: block; }
   .theme-cursor-ring.is-visible, .theme-cursor-dot.is-visible { opacity: 1; }
   .theme-cursor-ring.is-active { width: 30px; height: 30px; }
